@@ -1,0 +1,88 @@
+<h1>Movimientos</h1>
+
+<div class="pestanas">
+  <button [class.secundario]="tipo() !== 'entradas'" (click)="tipo.set('entradas')">Entrada</button>
+  <button [class.secundario]="tipo() !== 'salidas'" (click)="tipo.set('salidas')">Salida</button>
+</div>
+
+<form class="tarjeta formulario" #f="ngForm" (ngSubmit)="registrar(f)">
+  <label>
+    Producto
+    <select name="idProducto" [(ngModel)]="datos.idProducto" required>
+      @for (p of productos(); track p.id) {
+        <option [ngValue]="p.id">{{ p.nombre }} (stock {{ p.stockActual }})</option>
+      }
+    </select>
+  </label>
+  <label>
+    Cantidad
+    <input name="cantidad" type="number" min="1" [(ngModel)]="datos.cantidad" required />
+  </label>
+
+  @if (tipo() === 'entradas') {
+    <label>
+      Proveedor
+      <select name="idProveedor" [(ngModel)]="datos.idProveedor" required>
+        @for (p of proveedores(); track p.id) {
+          <option [ngValue]="p.id">{{ p.razonSocial }}</option>
+        }
+      </select>
+    </label>
+    <label>N.º de guía <input name="numeroGuia" [(ngModel)]="datos.numeroGuia" maxlength="40" /></label>
+  } @else {
+    <label>Motivo <input name="motivo" [(ngModel)]="datos.motivo" required maxlength="100" /></label>
+    <label>Destino <input name="destino" [(ngModel)]="datos.destino" maxlength="120" /></label>
+  }
+
+  <label>Observación <input name="observacion" [(ngModel)]="datos.observacion" maxlength="250" /></label>
+  <button type="submit" [disabled]="f.invalid">Registrar</button>
+</form>
+
+@if (error()) {
+  <p class="error">{{ error() }}</p>
+}
+@if (exito()) {
+  <p class="exito">{{ exito() }}</p>
+}
+
+<h2>Historial por fechas</h2>
+<div class="filtros">
+  <label>Desde <input type="date" [(ngModel)]="desde" /></label>
+  <label>Hasta <input type="date" [(ngModel)]="hasta" /></label>
+  <button (click)="buscar()">Buscar</button>
+</div>
+
+<div class="tarjeta tabla">
+  <table>
+    <thead>
+      <tr>
+        <th>Fecha</th>
+        <th>Tipo</th>
+        <th>Producto</th>
+        <th>Cantidad</th>
+        <th>Usuario</th>
+        <th>Observación</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (m of movimientos(); track m.id) {
+        <tr>
+          <td>{{ m.fecha | date: 'dd/MM/yyyy HH:mm' }}</td>
+          <td>
+            <span class="etiqueta" [class.ok]="m.tipo === 'ENTRADA'" [class.peligro]="m.tipo === 'SALIDA'">
+              {{ m.tipo }}
+            </span>
+          </td>
+          <td>{{ m.producto }}</td>
+          <td>{{ m.cantidad }}</td>
+          <td>{{ m.usuario }}</td>
+          <td>{{ m.observacion }}</td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="6">No hay movimientos en ese rango.</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

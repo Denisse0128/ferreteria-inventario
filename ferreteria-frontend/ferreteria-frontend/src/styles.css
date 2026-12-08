@@ -1,0 +1,31 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; background: #f4f5f7; color: #1f2933; }
+header { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; padding: 12px 24px; background: #1f3a5f; color: #fff; }
+nav { display: flex; gap: 16px; flex: 1; }
+nav a { color: #cdd9e8; text-decoration: none; padding: 4px 0; }
+nav a.activo { color: #fff; border-bottom: 2px solid #f59e0b; }
+main { max-width: 1150px; margin: 0 auto; padding: 16px 24px 48px; }
+h1 { font-size: 1.5rem; }
+h2 { font-size: 1.15rem; margin-top: 28px; }
+.tarjeta { background: #fff; border: 1px solid #dde1e7; border-radius: 8px; padding: 16px; }
+.login { max-width: 360px; margin: 80px auto; display: grid; gap: 12px; }
+.formulario { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; align-items: end; }
+label { display: grid; gap: 4px; font-size: .85rem; font-weight: 600; }
+input, select { font: inherit; padding: 8px; border: 1px solid #c3cad4; border-radius: 6px; width: 100%; }
+button { font: inherit; padding: 8px 14px; border: 1px solid #1f3a5f; border-radius: 6px; background: #1f3a5f; color: #fff; cursor: pointer; }
+button.secundario { background: #fff; color: #1f3a5f; }
+button.enlace { background: none; border: 0; padding: 0; color: inherit; font-weight: 700; }
+button:disabled { opacity: .45; cursor: default; }
+.tabla { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid #e6e9ee; }
+.fila-alerta { background: #fff6f5; }
+.etiqueta { display: inline-block; padding: 2px 10px; border-radius: 99px; font-size: .75rem; font-weight: 700; white-space: nowrap; }
+.etiqueta.ok { background: #def7e5; color: #166534; }
+.etiqueta.peligro { background: #fde2e1; color: #a11616; }
+.alerta { background: #fff4e0; border: 1px solid #f59e0b; border-radius: 8px; padding: 12px 16px; margin-bottom: 16px; }
+.alerta ul { margin: 6px 0 0; }
+.paginador, .filtros, .pestanas { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; margin: 12px 0; }
+.paginador { justify-content: flex-end; align-items: center; margin-bottom: 0; }
+.error { color: #a11616; font-weight: 600; }
+.exito { color: #166534; font-weight: 600; }

@@ -1,0 +1,14 @@
+@if (auth.usuario(); as u) {
+  <header>
+    <strong>Ferretería · Inventario</strong>
+    <nav>
+      <a routerLink="/productos" routerLinkActive="activo">Productos</a>
+      <a routerLink="/movimientos" routerLinkActive="activo">Movimientos</a>
+    </nav>
+    <span class="usuario">{{ u.nombre }}</span>
+    <button class="secundario" (click)="auth.salir()">Salir</button>
+  </header>
+}
+<main>
+  <router-outlet />
+</main>
