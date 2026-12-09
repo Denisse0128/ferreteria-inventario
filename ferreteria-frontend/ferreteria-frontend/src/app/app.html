@@ -4,6 +4,10 @@
     <nav>
       <a routerLink="/productos" routerLinkActive="activo">Productos</a>
       <a routerLink="/movimientos" routerLinkActive="activo">Movimientos</a>
+      @if (auth.esAdmin()) {
+        <a routerLink="/proveedores" routerLinkActive="activo">Proveedores</a>
+        <a routerLink="/categorias" routerLinkActive="activo">Categorías</a>
+      }
     </nav>
     <span class="usuario">{{ u.nombre }}</span>
     <button class="secundario" (click)="auth.salir()">Salir</button>

@@ -27,12 +27,23 @@ export interface Pagina<T> {
 export interface Categoria {
   id: number;
   nombre: string;
+  descripcion: string | null;
+  activo: boolean;
 }
+
+export type CategoriaNueva = Omit<Categoria, 'id' | 'activo'>;
 
 export interface Proveedor {
   id: number;
+  ruc: string;
   razonSocial: string;
+  telefono: string | null;
+  correo: string | null;
+  direccion: string | null;
+  activo: boolean;
 }
+
+export type ProveedorNuevo = Omit<Proveedor, 'id' | 'activo'>;
 
 export interface Movimiento {
   id: number;

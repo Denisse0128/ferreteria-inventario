@@ -1,0 +1,62 @@
+<h1>Proveedores</h1>
+
+@if (error()) {
+  <p class="error">{{ error() }}</p>
+}
+@if (exito()) {
+  <p class="exito">{{ exito() }}</p>
+}
+
+<div class="tarjeta tabla">
+  <table>
+    <thead>
+    <tr>
+      <th>RUC</th>
+      <th>Razón social</th>
+      <th>Teléfono</th>
+      <th>Correo</th>
+      <th>Dirección</th>
+      <th>Estado</th>
+    </tr>
+    </thead>
+    <tbody>
+      @for (p of proveedores(); track p.id) {
+        <tr>
+          <td>{{ p.ruc }}</td>
+          <td>{{ p.razonSocial }}</td>
+          <td>{{ p.telefono || '-' }}</td>
+          <td>{{ p.correo || '-' }}</td>
+          <td>{{ p.direccion || '-' }}</td>
+          <td>
+            <span class="etiqueta" [class.ok]="p.activo" [class.peligro]="!p.activo">
+              {{ p.activo ? 'Activo' : 'Inactivo' }}
+            </span>
+          </td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="6">No hay proveedores registrados.</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>
+
+<h2>Nuevo proveedor</h2>
+<form class="tarjeta formulario" #f="ngForm" (ngSubmit)="guardar(f)">
+  <label>RUC <input name="ruc" [(ngModel)]="nuevo.ruc" required maxlength="15" /></label>
+  <label>
+    Razón social
+    <input name="razonSocial" [(ngModel)]="nuevo.razonSocial" required maxlength="120" />
+  </label>
+  <label>Teléfono <input name="telefono" [(ngModel)]="nuevo.telefono" maxlength="20" /></label>
+  <label>
+    Correo
+    <input name="correo" type="email" [(ngModel)]="nuevo.correo" maxlength="100" />
+  </label>
+  <label>
+    Dirección
+    <input name="direccion" [(ngModel)]="nuevo.direccion" maxlength="180" />
+  </label>
+  <button type="submit" [disabled]="f.invalid">Guardar</button>
+</form>

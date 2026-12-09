@@ -1,0 +1,47 @@
+<h1>Categorías</h1>
+
+@if (error()) {
+  <p class="error">{{ error() }}</p>
+}
+@if (exito()) {
+  <p class="exito">{{ exito() }}</p>
+}
+
+<div class="tarjeta tabla">
+  <table>
+    <thead>
+    <tr>
+      <th>Nombre</th>
+      <th>Descripción</th>
+      <th>Estado</th>
+    </tr>
+    </thead>
+    <tbody>
+      @for (c of categorias(); track c.id) {
+        <tr>
+          <td>{{ c.nombre }}</td>
+          <td>{{ c.descripcion || '-' }}</td>
+          <td>
+            <span class="etiqueta" [class.ok]="c.activo" [class.peligro]="!c.activo">
+              {{ c.activo ? 'Activa' : 'Inactiva' }}
+            </span>
+          </td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="3">No hay categorías registradas.</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>
+
+<h2>Nueva categoría</h2>
+<form class="tarjeta formulario" #f="ngForm" (ngSubmit)="guardar(f)">
+  <label>Nombre <input name="nombre" [(ngModel)]="nueva.nombre" required maxlength="80" /></label>
+  <label>
+    Descripción
+    <input name="descripcion" [(ngModel)]="nueva.descripcion" maxlength="200" />
+  </label>
+  <button type="submit" [disabled]="f.invalid">Guardar</button>
+</form>

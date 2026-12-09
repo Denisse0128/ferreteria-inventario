@@ -1,6 +1,15 @@
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
-import { Categoria, Movimiento, Pagina, Producto, ProductoNuevo, Proveedor } from './modelos';
+import {
+  Categoria,
+  CategoriaNueva,
+  Movimiento,
+  Pagina,
+  Producto,
+  ProductoNuevo,
+  Proveedor,
+  ProveedorNuevo,
+} from './modelos';
 
 export function mensajeError(e: HttpErrorResponse): string {
   if (e.status === 0 || e.status >= 500) return 'No hay conexión con el backend. ¿Está encendido?';
@@ -34,8 +43,16 @@ export class InventarioService {
     return this.http.get<Categoria[]>('/api/categorias');
   }
 
+  crearCategoria(c: CategoriaNueva) {
+    return this.http.post<Categoria>('/api/categorias', c);
+  }
+
   proveedores() {
     return this.http.get<Proveedor[]>('/api/proveedores');
+  }
+
+  crearProveedor(p: ProveedorNuevo) {
+    return this.http.post<Proveedor>('/api/proveedores', p);
   }
 
   movimientos(desde: string, hasta: string) {
