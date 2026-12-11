@@ -57,7 +57,7 @@ public class ProductoService {
     // El stock no se edita aqui: solo cambia con entradas y salidas
     @Transactional
     public ProductoResponse actualizar(Long id, ProductoRequest r) {
-        Producto p = productos.findById(id)
+        Producto p = productos.findForUpdate(id)
                 .orElseThrow(() -> new ReglaNegocioException("Producto no encontrado"));
         copiar(r, p);
         return ProductoResponse.de(p);

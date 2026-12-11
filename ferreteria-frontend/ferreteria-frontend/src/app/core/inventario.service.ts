@@ -18,6 +18,10 @@ export class InventarioService {
     });
   }
 
+  actualizarProducto(id: number, p: ProductoNuevo) {
+    return this.http.put<Producto>(`/api/productos/${id}`, p);
+  }
+
   bajoStock() {
     return this.http.get<Producto[]>('/api/productos/bajo-stock');
   }

@@ -9,22 +9,22 @@
 <div class="tarjeta tabla">
   <table>
     <thead>
-      <tr>
-        <th>SKU</th>
-        <th>Producto</th>
-        <th>Categoría</th>
-        <th>Precio</th>
-        <th>
-          <button class="enlace" (click)="cambiarOrden()">
-            Stock {{ orden() === 'asc' ? '▲' : '▼' }}
-          </button>
-        </th>
-        <th>Mínimo</th>
-        <th>Estado</th>
-        @if (auth.esAdmin()) {
-          <th></th>
-        }
-      </tr>
+    <tr>
+      <th>SKU</th>
+      <th>Producto</th>
+      <th>Categoría</th>
+      <th>Precio</th>
+      <th>
+        <button class="enlace" (click)="cambiarOrden()">
+          Stock {{ orden() === 'asc' ? '▲' : '▼' }}
+        </button>
+      </th>
+      <th>Mínimo</th>
+      <th>Estado</th>
+      @if (auth.esAdmin()) {
+        <th></th>
+      }
+    </tr>
     </thead>
     <tbody>
       @for (p of productos(); track p.id) {
@@ -32,12 +32,17 @@
           <td>{{ p.sku }}</td>
           <td>{{ p.nombre }}</td>
           <td>{{ p.categoria }}</td>
-          <td>{{ p.precioUnitario | currency: 'PEN' : 'S/ ' }}</td>
+          <td class="precio">{{ p.precioUnitario | currency: 'PEN' : 'S/ ' }}</td>
           <td>{{ p.stockActual }}</td>
           <td>{{ p.stockMinimo }}</td>
           <td><app-estado-stock [bajo]="p.bajoStock" /></td>
           @if (auth.esAdmin()) {
-            <td><button class="secundario" (click)="desactivar(p)">Dar de baja</button></td>
+            <td>
+              <div class="acciones">
+                <button class="secundario" (click)="editar(p)">Editar</button>
+                <button class="secundario" (click)="desactivar(p)">Dar de baja</button>
+              </div>
+            </td>
           }
         </tr>
       } @empty {
@@ -51,7 +56,7 @@
 </div>
 
 @if (auth.esAdmin()) {
-  <h2>Nuevo producto</h2>
+  <h2 id="formulario">{{ editando() ? 'Editar producto' : 'Nuevo producto' }}</h2>
   <form class="tarjeta formulario" #f="ngForm" (ngSubmit)="guardar(f)">
     <label>SKU <input name="sku" [(ngModel)]="nuevo.sku" required maxlength="40" /></label>
     <label>Nombre <input name="nombre" [(ngModel)]="nuevo.nombre" required maxlength="120" /></label>
@@ -68,13 +73,16 @@
       <input name="precioUnitario" type="number" min="0" step="0.01" [(ngModel)]="nuevo.precioUnitario" required />
     </label>
     <label>
-      Stock inicial
-      <input name="stockActual" type="number" min="0" [(ngModel)]="nuevo.stockActual" required />
+      {{ editando() ? 'Stock (cambia con movimientos)' : 'Stock inicial' }}
+      <input name="stockActual" type="number" min="0" [(ngModel)]="nuevo.stockActual" required [disabled]="!!editando()" />
     </label>
     <label>
       Stock mínimo
       <input name="stockMinimo" type="number" min="0" [(ngModel)]="nuevo.stockMinimo" required />
     </label>
-    <button type="submit" [disabled]="f.invalid">Guardar</button>
+    <button type="submit" [disabled]="f.invalid">{{ editando() ? 'Guardar cambios' : 'Guardar' }}</button>
+    @if (editando()) {
+      <button type="button" class="secundario" (click)="cancelar(f)">Cancelar</button>
+    }
   </form>
 }

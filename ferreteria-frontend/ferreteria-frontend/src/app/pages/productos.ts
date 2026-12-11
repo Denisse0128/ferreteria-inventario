@@ -26,6 +26,7 @@ export class Productos implements OnInit {
   totalPaginas = signal(0);
   orden = signal<'asc' | 'desc'>('asc');
   error = signal('');
+  editando = signal<Producto | null>(null);
   nuevo = this.vacio();
 
   ngOnInit(): void {
@@ -58,14 +59,36 @@ export class Productos implements OnInit {
 
   guardar(form: NgForm): void {
     this.error.set('');
-    this.api.crearProducto(this.nuevo).subscribe({
+    const actual = this.editando();
+    const peticion = actual
+      ? this.api.actualizarProducto(actual.id, this.nuevo)
+      : this.api.crearProducto(this.nuevo);
+    peticion.subscribe({
       next: () => {
-        this.nuevo = this.vacio();
-        form.resetForm(this.nuevo);
+        this.terminarEdicion(form);
         this.cargar();
       },
       error: (e: HttpErrorResponse) => this.error.set(mensajeError(e)),
     });
+  }
+
+  editar(p: Producto): void {
+    this.error.set('');
+    this.editando.set(p);
+    this.nuevo = {
+      sku: p.sku,
+      nombre: p.nombre,
+      descripcion: p.descripcion ?? '',
+      precioUnitario: p.precioUnitario,
+      stockActual: p.stockActual,
+      stockMinimo: p.stockMinimo,
+      idCategoria: p.idCategoria,
+    };
+    document.getElementById('formulario')?.scrollIntoView({ behavior: 'smooth' });
+  }
+
+  cancelar(form: NgForm): void {
+    this.terminarEdicion(form);
   }
 
   desactivar(p: Producto): void {
@@ -74,6 +97,12 @@ export class Productos implements OnInit {
       next: () => this.irA(0),
       error: (e: HttpErrorResponse) => this.error.set(mensajeError(e)),
     });
+  }
+
+  private terminarEdicion(form: NgForm): void {
+    this.editando.set(null);
+    this.nuevo = this.vacio();
+    form.resetForm(this.nuevo);
   }
 
   private vacio(): ProductoNuevo {
